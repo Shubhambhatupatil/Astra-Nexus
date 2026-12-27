@@ -10,8 +10,10 @@ function route(){
   const solar = location.hash === '#solar';
   $('about').hidden = !about;
   $('solar').hidden = !solar;
-  $('hero').hidden = about || solar || entered;
-  onRoute(solar);
+  const earth = location.hash === '#earth';
+  $('earth').hidden = !earth;
+  $('hero').hidden = about || solar || earth || entered;
+  onRoute(location.hash);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', false);
 }
@@ -56,10 +58,24 @@ try {
     $('info').innerHTML = `<h2>${n}</h2><p>${fact}</p><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
   }
   const pick = name => { $('body').value = name; solar.focus(name); info(name); };
-  let visit = 0;
-  onRoute = async on => {
+  let visit = 0, earth = null, loadingEarth = null;
+  onRoute = async hash => {
+    const on = hash === '#solar';
     const mine = ++visit;
-    $('enter').hidden = on;
+    $('enter').hidden = on || hash === '#earth';
+    if(hash === '#earth'){
+      galaxy.setView(null);
+      try {
+        loadingEarth ||= import('./earth.js').then(m => m.createEarth($('space'), galaxy.isPaused, $('earth')));
+        earth = await loadingEarth;
+        if(mine === visit) galaxy.setView(earth);
+      } catch (error) {
+        console.error(error);
+        loadingEarth = null;
+        $('earth').textContent = 'The Earth map could not load. Check your connection, then open Earth again.';
+      }
+      return;
+    }
     if(!on){ galaxy.setView(null); return; }
     if(!solar){
       try {
@@ -83,6 +99,7 @@ try {
   };
   route();
   $('reset').onclick = () => {
+    if(location.hash === '#earth'){ earth?.reset(); return; }
     if(location.hash === '#solar'){ pick(''); return; }
     entered = false; route(); galaxy.reset();
   };

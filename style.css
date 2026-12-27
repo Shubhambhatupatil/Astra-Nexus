@@ -23,12 +23,12 @@ h1{margin:0;font-weight:200;font-size:clamp(2.2rem,8vw,6rem);letter-spacing:.14e
  nav.open{display:flex}
  #hero{bottom:22vh}
 }
-#solar{position:fixed;z-index:1;left:1rem;top:4.5rem;width:19rem;max-height:calc(100% - 9rem);overflow:auto;background:var(--panel);padding:1rem;border-radius:12px;font-size:.88rem}
-#solar label{display:block;margin-bottom:.6rem}
-#solar input{width:100%}
-#solar h2{margin:.4rem 0 0}
-#solar dl{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem}
-#solar dt{opacity:.7}
-#solar dd{margin:0;text-align:right}
-#solar small{display:block;opacity:.75}
-@media(max-width:800px){#solar{top:auto;bottom:7.5rem;right:1rem;width:auto;max-height:34vh}}
+:is(#solar,#earth){position:fixed;z-index:1;left:1rem;top:4.5rem;width:19rem;max-height:calc(100% - 9rem);overflow:auto;background:var(--panel);padding:1rem;border-radius:12px;font-size:.88rem}
+:is(#solar,#earth) label{display:block;margin-bottom:.6rem}
+:is(#solar,#earth) input{width:100%}
+:is(#solar,#earth) h2{margin:.4rem 0 0}
+:is(#solar,#earth) dl{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem}
+:is(#solar,#earth) dt{opacity:.7}
+:is(#solar,#earth) dd{margin:0;text-align:right}
+:is(#solar,#earth) small{display:block;opacity:.75}
+@media(max-width:800px){:is(#solar,#earth){top:auto;bottom:7.5rem;right:1rem;width:auto;max-height:34vh}}

@@ -22,7 +22,7 @@ function fail(message){
 }
 
 try {
-  const { createGalaxy } = await import('./engines/galaxy.js');
+  const { createGalaxy } = await import('./galaxy.js');
   const galaxy = createGalaxy($('space'));
 
   let saved = null;

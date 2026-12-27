@@ -4,10 +4,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 const W = 2048, H = 1024, RAD = Math.PI/180;
 
-// Natural Earth 1:110m countries (public domain), packaged by world-atlas.
+// Natural Earth 5.1.2, 1:10m, India point of view (public domain), simplified with mapshaper.
+const INDIA_NOTE = 'Shown as India claims it. Control differs: Pakistan administers Azad Kashmir and Gilgit-Baltistan; China administers Aksai Chin and the Shaksgam Valley (passed to it by Pakistan in 1963, which India does not accept). China also claims Arunachal Pradesh, which India administers.';
 async function loadCountries(){
   const { feature } = await import(CDN + 'topojson-client@3.1.0/+esm');
-  const res = await fetch(CDN + 'world-atlas@2.0.2/countries-110m.json');
+  const res = await fetch(new URL('./world-ind.json', import.meta.url));
   if(!res.ok) throw new Error('Map data ' + res.status);
   const topo = await res.json();
   return feature(topo, topo.objects.countries).features.map(f => {
@@ -63,7 +64,7 @@ export async function createEarth(canvas, isPaused, panel){
   panel.innerHTML = `<label>Country <select><option value="">Choose a country</option></select></label>
     <label>Date: <output></output><input type="range" min="1" max="365"></label>
     <p aria-live="polite">Tap the globe to read latitude and longitude.</p>
-    <small>Sunlight is approximate, using the current UTC time. Yellow line: equator. Grid: every 30°. Coarse 1:110m map, so small places are missing. Borders are Natural Earth’s and differ from India’s official map. <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</small>`;
+    <small>Sunlight is approximate, using the current UTC time. Yellow line: equator. Grid: every 30°. Simplified map, not for navigation or legal use. India’s borders follow Natural Earth’s India viewpoint and are not certified by the <a href="https://surveyofindia.gov.in/pages/political-map-of-india">Survey of India</a>. <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</small>`;
   const [select, slider] = [panel.querySelector('select'), panel.querySelector('input')];
   const [dateOut, info] = [panel.querySelector('output'), panel.querySelector('p')];
   countries.forEach((c,i) => select.add(new Option(c.name, i)));
@@ -89,7 +90,7 @@ export async function createEarth(canvas, isPaused, panel){
     if(!country) return;
     spin = false;
     look(...country.centre);
-    info.textContent = `${country.name}: highlighted in orange.`;
+    info.textContent = `${country.name}: highlighted in orange. ${country.name === 'India' ? INDIA_NOTE : ''}`;
   }
   select.onchange = () => choose(countries[select.value]);
 
@@ -105,7 +106,7 @@ export async function createEarth(canvas, isPaused, panel){
     const found = countries.find(c => g.isPointInPath(c.path, (lon+180)/360*W, (90-lat)/180*H));
     select.value = found ? countries.indexOf(found) : '';
     draw(found); spin = false;
-    info.textContent = `${Math.abs(lat).toFixed(1)}° ${lat<0?'S':'N'}, ${Math.abs(lon).toFixed(1)}° ${lon<0?'W':'E'}. ${found ? found.name : 'No country in this map here'}.`;
+    info.textContent = `${Math.abs(lat).toFixed(1)}° ${lat<0?'S':'N'}, ${Math.abs(lon).toFixed(1)}° ${lon<0?'W':'E'}. ${found ? found.name : 'No country in this map here'}. ${found?.name === 'India' ? INDIA_NOTE : ''}`;
   });
 
   function reset(){ spin = true; select.value = ''; draw(); look(78, 20); }

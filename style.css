@@ -32,3 +32,7 @@ h1{margin:0;font-weight:200;font-size:clamp(2.2rem,8vw,6rem);letter-spacing:.14e
 :is(#solar,#earth) dd{margin:0;text-align:right}
 :is(#solar,#earth) small{display:block;opacity:.75}
 @media(max-width:800px){:is(#solar,#earth){top:auto;bottom:7.5rem;right:1rem;width:auto;max-height:34vh}}
+#astro{position:fixed;z-index:1;left:50%;transform:translateX(-50%);top:4.5rem;width:min(32rem,92vw);max-height:calc(100% - 12rem);overflow:auto;background:var(--panel);padding:1.2rem;border-radius:12px}
+#astro label{display:block;margin-bottom:.6rem}
+#astro input{display:block;width:100%;font:inherit;color:var(--text);background:#070b1e;border:1px solid #2b3a66;border-radius:6px;padding:.4rem}
+#astro p{font-size:1.15rem;color:var(--cyan)}

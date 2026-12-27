@@ -5,6 +5,7 @@ menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('op
 
 let entered = false;
 let onRoute = () => {};
+let astroReady;
 function route(){
   const about = location.hash === '#about';
   const solar = location.hash === '#solar';
@@ -12,7 +13,11 @@ function route(){
   $('solar').hidden = !solar;
   const earth = location.hash === '#earth';
   $('earth').hidden = !earth;
-  $('hero').hidden = about || solar || earth || entered;
+  const astro = location.hash === '#astro';
+  $('astro').hidden = !astro;
+  if(astro) astroReady ||= import('./astro.js').then(m => m.createAstro($('astro')))
+    .catch(e => { console.error(e); astroReady = null; $('astro').textContent = 'The calculators could not load. Reload the page.'; });
+  $('hero').hidden = about || solar || earth || astro || entered;
   onRoute(location.hash);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', false);
@@ -62,7 +67,7 @@ try {
   onRoute = async hash => {
     const on = hash === '#solar';
     const mine = ++visit;
-    $('enter').hidden = on || hash === '#earth';
+    $('enter').hidden = on || hash === '#earth' || hash === '#astro';
     if(hash === '#earth'){
       galaxy.setView(null);
       try {

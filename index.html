@@ -18,7 +18,7 @@
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">
     <a href="#home">Home</a><a href="#about">About</a>
-    <span>Solar System (Phase 2)</span><span>Astrophysics (3)</span><span>Black Hole (4)</span>
+    <a href="#solar">Solar System</a><span>Astrophysics (3)</span><span>Black Hole (4)</span>
     <span>Exoplanets (5)</span><span>Quantum (6)</span><span>Mathematics (7)</span><span>Future Tech (9)</span>
   </nav>
 </header>
@@ -33,6 +33,12 @@
     <p>ASTRA NEXUS is an open-source science exploration project founded by Shubham Bhatu Patil.</p>
     <p>The galaxy is a procedural illustration. It is not a map of the Milky Way or a physics simulation.</p>
     <a href="#home">Back to the galaxy</a>
+  </section>
+  <section id="solar" aria-label="Solar system explorer" hidden>
+    <label>Explore <select id="body"><option value="">Whole system</option></select></label>
+    <label>Speed: <output id="days">5</output> days per second <input id="speed" type="range" min="1" max="200" value="5"></label>
+    <div id="info" aria-live="polite"></div>
+    <small>Sizes and distances are not to scale. Orbits are simplified to flat circles, and positions are not today’s. Surfaces and spin rate are illustrative. Data: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA fact sheet</a>.</small>
   </section>
   <p id="fallback" role="alert" hidden></p>
 </main>

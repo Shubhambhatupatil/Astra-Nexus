@@ -4,10 +4,14 @@ const nav = $('nav'), menu = $('menu');
 menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
 
 let entered = false;
+let onRoute = () => {};
 function route(){
   const about = location.hash === '#about';
+  const solar = location.hash === '#solar';
   $('about').hidden = !about;
-  $('hero').hidden = about || entered;
+  $('solar').hidden = !solar;
+  $('hero').hidden = about || solar || entered;
+  onRoute(solar);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', false);
 }
@@ -39,7 +43,49 @@ try {
   label();
   $('pause').onclick = () => { galaxy.togglePause(); label(); };
   $('enter').onclick = () => { entered = true; route(); galaxy.enter(); };
-  $('reset').onclick = () => { entered = false; route(); galaxy.reset(); };
+  let solar = null;
+  function info(name){
+    const b = solar.bodies.find(x => x[0] === name);
+    if(!b){ $('info').textContent = 'Choose a world, or tap one in the scene.'; return; }
+    const [n,, d, dist, period, grav, temp, moons,, fact] = b;
+    const rows = [['Diameter', d.toLocaleString() + ' km'], ['Surface gravity', grav + ' m/s²'],
+      ['Your weight vs Earth', Math.round(grav/9.8*100) + '%'], ['Mean temperature', temp + ' °C']];
+    if(dist) rows.push([n === 'Moon' ? 'Distance from Earth' : 'Distance from Sun', dist + ' million km'],
+      ['Orbit', period.toLocaleString() + ' days']);
+    if(moons !== null && n !== 'Moon') rows.push(['Moons', moons]);
+    $('info').innerHTML = `<h2>${n}</h2><p>${fact}</p><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+  }
+  const pick = name => { $('body').value = name; solar.focus(name); info(name); };
+  let visit = 0;
+  onRoute = async on => {
+    const mine = ++visit;
+    $('enter').hidden = on;
+    if(!on){ galaxy.setView(null); return; }
+    if(!solar){
+      try {
+        const { createSolar } = await import('./solar.js');
+        if(!solar){
+          solar = createSolar($('space'), galaxy.isPaused);
+          solar.controls.enabled = false;
+          solar.bodies.forEach(b => $('body').add(new Option(b[0], b[0])));
+          solar.onPick(pick);
+          $('body').onchange = () => pick($('body').value);
+          $('speed').oninput = () => { $('days').textContent = $('speed').value; solar.setSpeed(+$('speed').value); };
+          info('');
+        }
+      } catch (error) {
+        console.error(error);
+        $('info').textContent = 'The solar system could not load. Check your connection and reload.';
+        return;
+      }
+    }
+    if(mine === visit) galaxy.setView(solar);
+  };
+  route();
+  $('reset').onclick = () => {
+    if(location.hash === '#solar'){ pick(''); return; }
+    entered = false; route(); galaxy.reset();
+  };
   document.querySelectorAll('a[href="#home"]').forEach(a => a.addEventListener('click', () => $('reset').click()));
 
   if(!document.fullscreenEnabled) $('full').hidden = true;

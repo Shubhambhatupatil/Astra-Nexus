@@ -129,8 +129,10 @@ export function createGalaxy(canvas){
     else target = v.clone();
   }
 
+  let view = null;
   renderer.setAnimationLoop(now => {
     const dt = Math.min((now-last)/1000, .05); last = now;
+    if(view){ view.update(dt); renderer.render(view.scene, view.camera); return; }
     if(!paused){ galaxy.rotation.y -= dt*.04; sky.rotation.y += dt*.003; }
     if(target){
       camera.position.lerp(target, 1 - Math.exp(-dt*2));
@@ -142,6 +144,11 @@ export function createGalaxy(canvas){
 
   return {
     setQuality,
+    setView: next => {
+      if(view) view.controls.enabled = false;
+      view = next; controls.enabled = !view;
+      if(view) view.controls.enabled = true;
+    },
     enter: () => flyTo(new THREE.Vector3(0, 9, 24)),
     reset: () => flyTo(start),
     togglePause: () => (paused = !paused),

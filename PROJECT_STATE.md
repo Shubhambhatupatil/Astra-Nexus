@@ -1,8 +1,7 @@
-# Project state (27 December 2026)
-Working: galaxy, Solar System, Earth (countries), Astrophysics Lab.
-Not built: black hole, exoplanet, quantum, maths, future tech, lessons, country profiles, philosophy, psychology, translations.
+# Project state (28 December 2026)
+Working: galaxy, Solar System, Earth (countries), Astrophysics Lab, Mathematics Lab.
+Not built: black hole, exoplanet, quantum, future tech, science lessons, country profiles, philosophy, psychology, translations.
 Structure: flat root; galaxy.js owns the renderer (setView); app.js routes by hash.
-Tests: physics-test.mjs, india-test.mjs.
-Open check: compare the northern India border (Shaksgam, 76.8E 36.1N) with the Survey of India map.
-Sources: NASA NSSDCA fact sheets; NIST CODATA; Natural Earth 5.1.2 (India viewpoint).
-Next: Class 6 fractions lesson with practice and saved progress.
+Tests: physics-test.mjs, india-test.mjs, math-test.mjs.
+Open: move test.yml to .github/workflows/ and add math-test.mjs; compare northern India border (Shaksgam) with Survey of India map; README is outdated.
+Next: science lesson engine with one complete Class 6 fractions lesson and saved progress.

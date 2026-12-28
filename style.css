@@ -32,8 +32,8 @@ h1{margin:0;font-weight:200;font-size:clamp(2.2rem,8vw,6rem);letter-spacing:.14e
 :is(#solar,#earth) dd{margin:0;text-align:right}
 :is(#solar,#earth) small{display:block;opacity:.75}
 @media(max-width:800px){:is(#solar,#earth){top:auto;bottom:7.5rem;right:1rem;width:auto;max-height:34vh}}
-:is(#astro,#math){position:fixed;z-index:1;left:50%;transform:translateX(-50%);top:4.5rem;width:min(32rem,92vw);max-height:calc(100% - 12rem);overflow:auto;background:var(--panel);padding:1.2rem;border-radius:12px}
-:is(#astro,#math) label{display:block;margin-bottom:.6rem}
-:is(#astro,#math) input{display:block;width:100%;font:inherit;color:var(--text);background:#070b1e;border:1px solid #2b3a66;border-radius:6px;padding:.4rem}
-:is(#astro,#math) p{font-size:1.15rem;color:var(--cyan)}
-@media(min-width:801px) and (max-width:1150px){:is(#solar,#earth,#astro,#math){top:6rem}}
+:is(#astro,#math,#lab){position:fixed;z-index:1;left:50%;transform:translateX(-50%);top:4.5rem;width:min(32rem,92vw);max-height:calc(100% - 12rem);overflow:auto;background:var(--panel);padding:1.2rem;border-radius:12px}
+:is(#astro,#math,#lab) label{display:block;margin-bottom:.6rem}
+:is(#astro,#math,#lab) input{display:block;width:100%;font:inherit;color:var(--text);background:#070b1e;border:1px solid #2b3a66;border-radius:6px;padding:.4rem}
+:is(#astro,#math,#lab) p{font-size:1.15rem;color:var(--cyan)}
+@media(min-width:801px) and (max-width:1150px){:is(#solar,#earth,#astro,#math,#lab){top:6rem}}

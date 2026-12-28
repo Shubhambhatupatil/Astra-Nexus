@@ -21,7 +21,11 @@ function route(){
   $('math').hidden = !math;
   if(math) mathReady ||= import('./mathlab.js').then(m => m.createMath($('math')))
     .catch(e => { console.error(e); mathReady = null; $('math').textContent = 'The maths lab could not load. Reload the page.'; });
-  $('hero').hidden = about || solar || earth || astro || math || entered;
+  const lab = ['#blackhole','#exo','#quantum','#future'].includes(location.hash) && location.hash.slice(1);
+  $('lab').hidden = !lab;
+  if(lab) import('./labs.js').then(m => { if(location.hash === '#'+lab) m.showLab($('lab'), lab); })
+    .catch(e => { console.error(e); $('lab').textContent = 'This lab could not load. Reload the page.'; });
+  $('hero').hidden = about || solar || earth || astro || math || !!lab || entered;
   onRoute(location.hash);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', false);
@@ -71,7 +75,7 @@ try {
   onRoute = async hash => {
     const on = hash === '#solar';
     const mine = ++visit;
-    $('enter').hidden = on || hash === '#earth' || hash === '#astro' || hash === '#math';
+    $('enter').hidden = on || hash === '#earth' || hash === '#astro' || hash === '#math' || !$('lab').hidden;
     if(hash === '#earth'){
       galaxy.setView(null);
       try {
